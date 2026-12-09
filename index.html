@@ -7,30 +7,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonardo Alípio Guimarães — Engenheiro de Software .NET</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
+  /* Tokens do DESIGN.md (Impeccable). Âmbar só sobre o escuro ou como fundo: em texto sobre o creme fica abaixo de 4.5:1. */
+  :root { --primary: #CC8800; --secondary: #B04A1D; --ink: #111827; --cream: #FAF5EA; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Inter, system-ui, sans-serif; color: #222; }
+  body { font-family: "Chakra Petch", system-ui, sans-serif; color: var(--ink); }
   a { color: inherit; text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .full { width: 100vw; height: 100vh; overflow: hidden; background: #fff; line-height: 1.35; }
+  a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .full { width: 100vw; height: 100vh; overflow: hidden; background: var(--cream); line-height: 1.35; }
   .full ul { padding-left: 1.1em; }
   .full li { margin-bottom: .2em; }
+  .full li::marker { color: var(--secondary); }
 
-  .D { height: 100%; display: grid; grid-template-columns: 22% 2fr 1fr; grid-template-rows: auto 1fr; gap: 1px; background: #d4d4d4; }
-  .D > * { background: #fafafa; padding: 1.2em 1.4em; min-height: 0; overflow: hidden; }
-  .D .id { grid-row: span 2; background: #111; color: #eee; }
-  .D .id h1 { font-size: 1.9em; font-weight: 800; line-height: 1.05; color: #fff; }
-  .D .id .role { color: #fbbf24; font-weight: 700; margin: .4em 0 1em; }
+  .D { height: 100%; display: grid; grid-template-columns: 22% 2fr 1fr; grid-template-rows: auto 1fr; gap: 1px; background: #e2d6bd; }
+  .D > * { background: var(--cream); padding: 1.2em 1.4em; min-height: 0; overflow: hidden; }
+  .D .id { grid-row: span 2; background: var(--ink); color: #eee; border-top: .35em solid var(--primary); }
+  .D .id h1 { font-size: 1.9em; font-weight: 700; line-height: 1.05; color: #fff; }
+  .D .id .role { color: var(--primary); font-weight: 700; margin: .4em 0 1em; }
   .D .id .contacts a { display: block; margin-bottom: .2em; }
-  .D .id h2 { color: #fbbf24; border-color: #444; }
-  .D .id .kv span { color: #bbb; }
+  .D .id h2 { color: var(--primary); border-color: #374151; }
+  .D .id .kv span { color: #c4c4c4; }
   .D .resumo { grid-column: span 2; display: grid; grid-template-columns: 1.3fr 1fr; gap: 2em; }
   .D .mirante { columns: 2; column-gap: 1.6em; column-fill: auto; }
-  .D h2 { font-size: .95em; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #bbb; padding-bottom: .2em; margin: 0 0 .6em; }
+  .D h2 { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .85em; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-bottom: 2px solid var(--primary); padding-bottom: .2em; margin: 0 0 .6em; }
   .D .id h2 { margin-top: 1.2em; }
   .D .job-head { font-weight: 700; font-size: 1.1em; }
-  .D .meta { color: #666; font-size: .9em; margin-bottom: .4em; }
+  .D .meta { color: var(--secondary); font-size: .9em; margin-bottom: .4em; }
   .D .kv { margin-bottom: .5em; }
   .D .kv b { display: block; }
   .D .stack > div + div { margin-top: 1em; }
@@ -149,7 +153,7 @@ function fit() {
 document.getElementById('app').innerHTML = render();
 fit();
 addEventListener('resize', fit);
-document.fonts.ready.then(fit); // a Inter muda as medidas quando termina de carregar
+document.fonts.ready.then(fit); // a fonte web muda as medidas quando termina de carregar
 </script>
 </body>
 </html>
