@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Currículo em uma tela: grade de blocos que ocupa a janela inteira; fit() reduz a fonte até caber sem scroll.
+     Conteúdo copiado de curriculo.md (fonte da verdade), sem o telefone. As outras variantes estão no branch prototype/curriculo-variantes. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonardo Alípio Guimarães — Engenheiro de Software .NET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; color: #222; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .full { width: 100vw; height: 100vh; overflow: hidden; background: #fff; line-height: 1.35; }
+  .full ul { padding-left: 1.1em; }
+  .full li { margin-bottom: .2em; }
+
+  .D { height: 100%; display: grid; grid-template-columns: 22% 2fr 1fr; grid-template-rows: auto 1fr; gap: 1px; background: #d4d4d4; }
+  .D > * { background: #fafafa; padding: 1.2em 1.4em; min-height: 0; overflow: hidden; }
+  .D .id { grid-row: span 2; background: #111; color: #eee; }
+  .D .id h1 { font-size: 1.9em; font-weight: 800; line-height: 1.05; color: #fff; }
+  .D .id .role { color: #fbbf24; font-weight: 700; margin: .4em 0 1em; }
+  .D .id .contacts a { display: block; margin-bottom: .2em; }
+  .D .id h2 { color: #fbbf24; border-color: #444; }
+  .D .id .kv span { color: #bbb; }
+  .D .resumo { grid-column: span 2; display: grid; grid-template-columns: 1.3fr 1fr; gap: 2em; }
+  .D .mirante { columns: 2; column-gap: 1.6em; column-fill: auto; }
+  .D h2 { font-size: .95em; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #bbb; padding-bottom: .2em; margin: 0 0 .6em; }
+  .D .id h2 { margin-top: 1.2em; }
+  .D .job-head { font-weight: 700; font-size: 1.1em; }
+  .D .meta { color: #666; font-size: .9em; margin-bottom: .4em; }
+  .D .kv { margin-bottom: .5em; }
+  .D .kv b { display: block; }
+  .D .stack > div + div { margin-top: 1em; }
+
+  @media (max-width: 760px) {
+    /* no celular não cabe numa tela: vira rolagem normal */
+    .full { width: auto; height: auto; overflow: visible; font-size: 14px !important; }
+    .D, .D .resumo { display: block; }
+    .D .mirante { columns: 1; }
+  }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div id="app" class="full"></div>
+<script>
+const cv = {
+  nome: 'Leonardo Alípio Guimarães',
+  cargo: 'Engenheiro de Software .NET',
+  contatos: [
+    ['leo.alipio@live.com', 'mailto:leo.alipio@live.com'],
+    ['LinkedIn', 'https://www.linkedin.com/in/leonardo-guimar%C3%A3es-64699211a'],
+    ['GitHub', 'https://github.com/leonardoalipio'],
+  ],
+  resumo: 'Engenheiro de Software .NET com 7+ anos resolvendo diferentes tipos de problemas: sistemas legados sem documentação, sem código-fonte ou sem equipe dedicada, que não podem parar. Reconstruí um serviço SOAP do zero por falta do código original, criei uma camada de autenticação OAuth2 em C# para manter um serviço VB.NET crítico operando durante a descontinuação do Exchange on-premise e converti regras de negócio legadas em queries SQL Server parametrizadas. Incorporo IA (GitHub Copilot) ao fluxo de engenharia em sistemas legados: para entender código sem documentação, acelerar manutenções e migrações e implementar novas funcionalidades, sempre com revisão e validação técnica. Tenho experiência com SignalR para processamento paralelo assíncrono em tempo real e com Docker/Kubernetes, propondo arquitetura (Init Containers para migrations) junto a times de infraestrutura. Atuo como fullstack em todo o ciclo (banco, backend e frontend).',
+  experiencias: [
+    { cargo: 'Analista de Sistemas', empresa: 'Mirante Tecnologia', periodo: '11/2021 – 05/2026',
+      cliente: 'Contrato: Infraero (Empresa Brasileira de Infraestrutura Aeroportuária)', itens: [
+      'Defini a arquitetura em camadas de sistema corporativo utilizado pela Infraero, do banco de dados ao frontend, com cada camada em um projeto separado da solution, utilizando .NET 8 MVC, PostgreSQL, Dapper e Docker, com injeção de dependência nativa do ASP.NET Core e LINQ no dia a dia.',
+      'Modelei o banco de dados do novo sistema a partir do banco da aplicação legada, estruturando-o para facilitar a migração dos dados do sistema antigo.',
+      'Mantive sistemas em produção usando Entity Framework Core para persistência e consultas, além das Migrations.',
+      'Implementei logging com Serilog via ILogger no sistema corporativo da Infraero, em produção.',
+      'Criei uma camada de integração em C# (exposta via HTTP) para obtenção de tokens OAuth2 com Office 365 via Microsoft Entra ID (Azure AD), permitindo que um serviço legado em VB.NET — responsável pelo roteamento de e-mails — continuasse operando após a descontinuação do Exchange, sem necessidade de reescrever a aplicação. Estruturei a biblioteca com princípios SOLID (responsabilidades separadas e dependência de abstrações).',
+      'Desenvolvi um mecanismo de feedback em tempo real com SignalR para operações administrativas executadas em paralelo contra múltiplos bancos de aeroportos — cada aeroporto selecionado é processado de forma assíncrona e paralela (Task/async-await) — permitindo visibilidade granular do status (sucesso/erro) de cada banco no frontend.',
+      'Criei uma API REST em ASP.NET Core Web API (controllers) como ponto de acesso controlado a um banco de dados central — até então integrado só por jobs e triggers —, reduzindo o acoplamento direto ao banco para as aplicações consumidoras, com autenticação via API Key no cabeçalho da requisição, códigos de status HTTP adequados a cada resposta (400, 401, 404) e documentação em Swagger/OpenAPI.',
+      'Consumi APIs REST de outras aplicações via HttpClient nas integrações entre sistemas, com testes de integração cobrindo o consumo das APIs externas.',
+      'Substituí um serviço SOAP legado para o qual não havia código-fonte disponível, revisando o contrato a partir do WSDL/comportamento existente e implementando um novo microserviço em C# compatível, garantindo zero impacto nas aplicações que já consumiam o serviço.',
+      'Otimizei buscas paginadas de alta complexidade com Dapper e PostgreSQL, resolvendo conflitos entre múltiplos métodos de consulta, além de Store Procedures e jobs em SQL Server, com controle de transações (BEGIN TRAN/COMMIT/ROLLBACK e transações no Dapper/EF Core).',
+      'Criei Dockerfiles de aplicações .NET, incluindo um pipeline de build isolado para Migrations via Entity Framework, e propus ao time de infraestrutura a adoção de Init Containers no Kubernetes para garantir que as Migrations rodassem de forma determinística antes da subida dos pods da aplicação.',
+      'Trabalhei em fluxo de integração contínua com Jenkins: merges na main disparavam o pipeline de build e deploy.',
+      'Migrei do desktop para a web o módulo de relatórios de uma aplicação legada em VB6, convertendo regras de negócio que existiam inteiramente no código legado em queries SQL Server, integradas ao Report Server para geração de relatórios parametrizados.',
+      'Utilizei IA (GitHub Copilot) como apoio no desenvolvimento: na migração do módulo de relatórios VB6 para a web, na biblioteca C# de autenticação OAuth2 com Office 365 e na otimização das buscas paginadas com Dapper e PostgreSQL, revisando, testando e validando tecnicamente todo o código gerado antes de ir para produção.',
+      'Fiz levantamento de requisitos diretamente com o cliente, traduzindo necessidades de negócio em soluções técnicas, no sistema corporativo que arquitetei de ponta a ponta e no mecanismo de feedback em tempo real com SignalR.',
+      'Atuei em time ágil, com sprints e dailies.',
+      'Dei suporte técnico a outros desenvolvedores, juniores e seniores, apoiando na resolução de problemas.',
+    ]},
+    { cargo: 'Desenvolvedor .NET', empresa: 'Basis Tecnologia', periodo: '05/2021 – 10/2021',
+      cliente: 'Contrato: Conselho Federal de Contabilidade (CFC)', itens: [
+      'Atuei full-stack com Node.JS, Angular 5 e PrimeNG no frontend e Web API .NET Framework 4.6 no backend, no sistema principal interno do Conselho Federal de Contabilidade.',
+      'Realizei manutenção em biblioteca de geração de boleto utilizada no sistema de cadastro.',
+      'Trabalhei com cherry-pick no Git, conduzindo refatorações e manutenções simultâneas em produção.',
+    ]},
+    { cargo: 'Analista de Sistemas', empresa: 'BS Service', periodo: '06/2019 – 04/2021',
+      cliente: 'Contrato: Caixa Econômica Federal (sistemas internos)', itens: [
+      'Desenvolvimento full-stack com .NET Framework 4.5 MVC, Razor e jQuery, integrando Stored Procedures em SQL Server fornecidas pela equipe de banco de dados.',
+      'Implementei consultas via Dapper, incluindo mapeamento de classes e tratamento de múltiplos SELECTs em uma mesma Stored Procedure.',
+      'Desenvolvi novos layouts para features como perguntas e respostas, provas, questionários e pesquisas de satisfação.',
+      'Desenvolvi backends em .NET Core 3.1 para serviços em background (Windows Service) consumindo APIs governamentais externas (Consumidor.gov e Fala.br).',
+    ]},
+  ],
+  projetos: [
+    ['Assistente pessoal de busca de emprego com Claude Code', 'Criei skills próprias a partir de skills de terceiros, escrevendo instruções e contexto estruturados (CLAUDE.md, glossário, regras de pontuação) para orientar o agente em fluxos com várias etapas, integrado ao Notion via MCP.'],
+    ['ERP de logística em .NET 10', 'Clean Architecture e DDD (a partir de um template), EF Core e PostgreSQL: eventos de domínio entregues via padrão Outbox (fila com FOR UPDATE SKIP LOCKED, entrega at-least-once e consumidores idempotentes), idempotência de requisições HTTP, testes unitários (xUnit, NSubstitute) e de integração (Testcontainers) gerados com IA e revisados tecnicamente, OpenTelemetry, políticas de retry e CI no GitHub Actions.'],
+  ],
+  habilidades: [
+    ['Linguagens', 'C#, JavaScript, SQL'],
+    ['Backend', 'ASP.NET MVC, ASP.NET Core Web API, Web API REST, HttpClient, Swagger/OpenAPI, Microsoft Entra ID, SOAP, OAuth, Entity Framework Core (persistência, consultas e Migrations), Dapper, LINQ, Injeção de Dependência, SOLID, Serilog'],
+    ['Frontend', 'HTML, CSS, jQuery, Razor, Node.JS, Angular e React'],
+    ['Bancos de dados', 'SQL Server e PostgreSQL — Conhecimento avançado em SQL com Queries complexas, Jobs e Stored Procedures'],
+    ['DevOps', 'Docker, Docker Compose, Kubernetes, Init Containers, Git'],
+    ['Outros', 'WebSockets, Report Server'],
+  ],
+  evolucao: ['Workflow com IA: Claude Code e Github Copilot', 'Linux', 'Docker e Kubernetes', 'Cloud e Arquiteturas Distribuídas', 'Microsserviços e Mensageria', 'Observabilidade', 'DevOps'],
+  formacao: { curso: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', instituicao: 'UNIPLAN', periodo: '02/2017 a 02/2019' },
+};
+
+const contatos = () => cv.contatos.map(([t, href]) => `<a href="${href}" target="_blank" rel="noopener">${t}</a>`).join('');
+const lista = (itens) => `<ul>${itens.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+
+function render() {
+    const [mirante, ...outras] = cv.experiencias;
+    const job = (x) => `<div class="job-head">${x.cargo} — ${x.empresa}</div><div class="meta">${x.periodo} · ${x.cliente}</div>${lista(x.itens)}`;
+    return `
+    <div class="D">
+      <div class="id">
+        <h1>${cv.nome}</h1>
+        <div class="role">${cv.cargo}</div>
+        <div class="contacts">${contatos()}</div>
+        <h2>Habilidades</h2>
+        ${cv.habilidades.map(([k, v]) => `<div class="kv"><b>${k}</b><span>${v}</span></div>`).join('')}
+        <h2>Evolução técnica</h2>
+        <div class="kv"><span>${cv.evolucao.join(' · ')}</span></div>
+        <h2>Formação</h2>
+        <div class="kv"><b>${cv.formacao.curso}</b><span>${cv.formacao.instituicao} — ${cv.formacao.periodo}</span></div>
+      </div>
+      <div class="resumo">
+        <div><h2>Resumo</h2><p>${cv.resumo}</p></div>
+        <div><h2>Projetos pessoais</h2>${cv.projetos.map(([t, d]) => `<div class="kv"><b>${t}</b>${d}</div>`).join('')}</div>
+      </div>
+      <div class="mirante">${job(mirante)}</div>
+      <div class="stack">${outras.map((x) => `<div>${job(x)}</div>`).join('')}</div>
+    </div>`;
+}
+
+// Reduz a fonte até nada transbordar (nem a janela, nem os blocos da grade).
+function fit() {
+  const app = document.getElementById('app');
+  if (innerWidth <= 760) return;
+  const transborda = () => [app, ...app.querySelectorAll('.D > *')]
+    .some((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+  let px = 20;
+  do app.style.fontSize = `${px -= 0.25}px`; while (px > 8 && transborda());
+}
+document.getElementById('app').innerHTML = render();
+fit();
+addEventListener('resize', fit);
+document.fonts.ready.then(fit); // a Inter muda as medidas quando termina de carregar
+</script>
+</body>
+</html>
